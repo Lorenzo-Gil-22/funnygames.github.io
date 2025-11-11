@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Funny Games - Pasa Deporte</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+:root{
+  --cyan:#00FFFF;
+  --magenta:#FF00FF;
+  --yellow:#FFD400;
+  --bg-dark:#050006;
+  --card:#0f0f12;
+  --max-width:1100px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:linear-gradient(180deg,#04000a,#000010 60%);color:#fff;font-family:Poppins,Arial,sans-serif;overflow-x:hidden}
+
+/* HEADER */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;
+  background:linear-gradient(90deg,var(--cyan),var(--magenta));
+  position:sticky;top:0;z-index:200;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:64px;object-fit:contain;background:#000;padding:6px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.4)}
+.brand h1{font-size:20px;color:var(--yellow);text-shadow:0 0 8px var(--magenta)}
+nav{display:flex;gap:14px;align-items:center;transition:max-height .4s ease}
+nav a{color:#fff;text-decoration:none;font-weight:700;padding:6px 8px;border-radius:6px}
+nav a:hover{color:var(--yellow)}
+.social a{color:#fff;font-size:1.5rem}
+.social a:hover{color:var(--yellow);text-shadow:0 0 10px var(--cyan)}
+
+/* HAMBURGER ICON */
+.menu-toggle{display:none;cursor:pointer;font-size:1.8rem;color:#fff;text-shadow:0 0 10px var(--cyan)}
+@media(max-width:768px){
+  .menu-toggle{display:block}
+  nav{
+    position:absolute;top:75px;left:0;width:100%;
+    background:rgba(10,10,15,0.95);
+    flex-direction:column;
+    align-items:center;
+    overflow:hidden;
+    max-height:0;
+  }
+  nav.show{max-height:400px;padding:10px 0}
+}
+
+/* HERO */
+.hero{text-align:center;padding:50px 15px}
+.hero h2{font-size:32px;color:var(--yellow);text-shadow:0 0 12px var(--magenta)}
+.hero p{max-width:800px;margin:auto;color:#ddd}
+.btn-primary{display:inline-block;margin-top:15px;padding:12px 24px;border:none;border-radius:10px;background:linear-gradient(90deg,var(--magenta),var(--cyan));color:#000;font-weight:700;text-decoration:none}
+
+/* TITLE */
+.projects-title{text-align:center;font-weight:800;color:var(--cyan);margin:25px 0 10px;text-shadow:0 0 10px rgba(0,255,255,0.2)}
+.container{max-width:var(--max-width);margin:auto;padding:15px}
+
+/* CAROUSEL */
+.carousel{background:linear-gradient(180deg,var(--card),#0b0b0f);border-radius:14px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,0.6);position:relative;overflow:hidden}
+.carousel-inner{position:relative;height:380px;display:flex;align-items:center;justify-content:center}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease}
+.slide.active{opacity:1;visibility:visible}
+.media-frame{
+  width:86%;
+  max-width:900px;
+  height:340px;
+  background:#000;
+  border-radius:10px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-left:30px; /* 👈 mueve las imágenes un poco a la derecha */
+}
+.media-frame img,.media-frame iframe{width:100%;height:100%;object-fit:contain;border:0}
+.subtitle{text-align:center;margin-top:10px;color:var(--yellow);font-weight:600}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);font-size:28px;color:var(--yellow);cursor:pointer;background:rgba(0,0,0,0.5);border-radius:50%;width:45px;height:45px;display:flex;align-items:center;justify-content:center}
+.arrow:hover{color:var(--cyan)}
+.arrow.left{left:10px}.arrow.right{right:10px}
+.thumbs{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.thumbs img{width:90px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.6;transition:.3s}
+.thumbs img.active{opacity:1;border:2px solid var(--cyan)}
+
+/* INFO */
+section.info{padding:40px 20px;max-width:1000px;margin:auto;text-align:left}
+.info h3{color:var(--cyan);border-left:6px solid var(--magenta);padding-left:10px;margin-bottom:10px}
+.info p{color:#ddd;line-height:1.6}
+
+/* FOOTER */
+footer{text-align:center;padding:20px;color:#aaa;border-top:1px solid rgba(255,255,255,0.1);margin-top:25px}
+footer a{color:var(--yellow);text-decoration:none;font-weight:bold}
+footer a:hover{color:var(--cyan);text-shadow:0 0 8px var(--magenta)}
+
+/* Responsive carousel */
+@media(max-width:920px){.media-frame{height:260px;margin-left:10px}.carousel-inner{height:280px}}
+@media(max-width:560px){.media-frame{height:200px;margin-left:5px}.carousel-inner{height:220px}.thumbs img{width:70px;height:45px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="https://i.postimg.cc/v8S8977J/Chat-GPT-Image-7-oct-2025-17-13-58.png" alt="Logo Funny Games">
+    <h1>Funny Games</h1>
+  </div>
+  <div class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></div>
+  <nav id="navMenu">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#valores">Valores</a>
+    <a href="#rse">RSE</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#proyectos">Avance</a>
+    <a href="#contacto">Contacto</a>
+    <div class="social">
+      <a href="https://www.instagram.com/funny_games.co/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="nosotros">
+  <h2>Aprender jugando, jugar aprendiendo</h2>
+  <p>Funny Games combina educación, inclusión y diversión en videojuegos diseñados para jóvenes de 12 a 18 años.</p>
+  <a href="#contacto" class="btn-primary">Conócenos</a>
+</section>
+
+<div class="container" id="proyectos">
+  <h2 class="projects-title">Avance de nuestros proyectos</h2>
+  <div class="carousel" id="carousel">
+    <div class="carousel-inner" id="carouselInner">
+      <div class="slide active" data-index="0">
+        <div class="media-frame">
+          <a href="https://youtu.be/mc60zmniSG4" target="_blank">
+            <img src="https://i.postimg.cc/wj8hzXmy/imagen-linkeada.png" alt="Pre Trailer">
+          </a>
+        </div>
+        <div class="subtitle">🎬 Avance en video</div>
+      </div>
+
+      <div class="slide" data-index="1"><div class="media-frame"><img src="https://i.postimg.cc/brRwgFTX/1.png"></div><div class="subtitle">🧍 Personaje 3D</div></div>
+      <div class="slide" data-index="2"><div class="media-frame"><img src="https://i.postimg.cc/rs9wjY9b/2.png"></div><div class="subtitle">🧍 Personaje 3D</div></div>
+      <div class="slide" data-index="3"><div class="media-frame"><img src="https://i.postimg.cc/8cbz4nb2/3.png"></div><div class="subtitle">🧍 Personaje 3D</div></div>
+      <div class="slide" data-index="4"><div class="media-frame"><img src="https://i.postimg.cc/vTvZhSzF/4.png"></div><div class="subtitle">🧍 Personaje 3D</div></div>
+      <div class="slide" data-index="5"><div class="media-frame"><img src="https://i.postimg.cc/MZ7CpMGb/avance-de-cronometro.png"></div><div class="subtitle">⏱ Cronómetro</div></div>
+      <div class="slide" data-index="6"><div class="media-frame"><img src="https://i.postimg.cc/C5tFgYLG/isologotipo-del-juego.png"></div><div class="subtitle">🎮 Isologotipo</div></div>
+      <div class="slide" data-index="7"><div class="media-frame"><img src="https://i.postimg.cc/TwV1RJzf/PANEL-DE-PREGUNTAS.png"></div><div class="subtitle">❓ Panel de preguntas</div></div>
+    </div>
+
+    <div class="arrow left" id="prev"><i class="fa-solid fa-chevron-left"></i></div>
+    <div class="arrow right" id="next"><i class="fa-solid fa-chevron-right"></i></div>
+
+    <div class="thumbs" id="thumbs">
+      <img data-idx="0" src="https://i.postimg.cc/wj8hzXmy/imagen-linkeada.png" class="active">
+      <img data-idx="1" src="https://i.postimg.cc/brRwgFTX/1.png">
+      <img data-idx="2" src="https://i.postimg.cc/rs9wjY9b/2.png">
+      <img data-idx="3" src="https://i.postimg.cc/8cbz4nb2/3.png">
+      <img data-idx="4" src="https://i.postimg.cc/vTvZhSzF/4.png">
+      <img data-idx="5" src="https://i.postimg.cc/MZ7CpMGb/avance-de-cronometro.png">
+      <img data-idx="6" src="https://i.postimg.cc/C5tFgYLG/isologotipo-del-juego.png">
+      <img data-idx="7" src="https://i.postimg.cc/TwV1RJzf/PANEL-DE-PREGUNTAS.png">
+    </div>
+  </div>
+</div>
+
+<section class="info" id="valores">
+  <h3>Valores</h3>
+  <p>Creatividad, trabajo en equipo, inclusión y aprendizaje constante son los pilares de Funny Games.</p>
+</section>
+
+<section class="info" id="rse">
+  <h3>Responsabilidad Social Empresarial (RSE)</h3>
+  <p>Promovemos la educación digital y la inclusión a través de proyectos que combinan tecnología y aprendizaje, trabajando con instituciones educativas locales.</p>
+</section>
+
+<section class="info" id="equipo">
+  <h3>Nuestro equipo</h3>
+  <p>Funny Games está formado por estudiantes con roles en programación, diseño, arte y gestión. Luca Caretta actúa como Project Manager.</p>
+</section>
+
+<section class="info" id="contacto" style="text-align:center">
+  <h3>Contáctanos</h3>
+  <p>📞 261 278 9801 · 📧 <a href="mailto:FunnyGames@gmail.com">FunnyGames@gmail.com</a></p>
+  <p>📸 
+    <a href="https://www.instagram.com/funny_games.co/" target="_blank">
+      Instagram @funny_games.co
+    </a>
+  </p>
+</section>
+
+<footer>
+  <small>© 2025 Funny Games — Microemprendimiento educativo argentino</small>
+  <br>
+  <a href="https://www.instagram.com/funny_games.co/" target="_blank">
+    <i class="fa-brands fa-instagram"></i> Síguenos en Instagram
+  </a>
+</footer>
+
+<script>
+/* Menú hamburguesa */
+const toggle=document.getElementById('menuToggle');
+const nav=document.getElementById('navMenu');
+toggle.addEventListener('click',()=>{
+  nav.classList.toggle('show');
+  toggle.innerHTML=nav.classList.contains('show')
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+});
+document.querySelectorAll('#navMenu a').forEach(a=>{
+  a.addEventListener('click',()=>{nav.classList.remove('show');toggle.innerHTML='<i class="fa-solid fa-bars"></i>';});
+});
+
+/* Carrusel */
+const slides=[...document.querySelectorAll('.slide')];
+const thumbs=[...document.querySelectorAll('.thumbs img')];
+let idx=0;
+function show(i){slides.forEach(s=>s.classList.remove('active'));thumbs.forEach(t=>t.classList.remove('active'));slides[i].classList.add('active');thumbs[i].classList.add('active');idx=i;}
+document.getElementById('prev').onclick=()=>show((idx-1+slides.length)%slides.length);
+document.getElementById('next').onclick=()=>show((idx+1)%slides.length);
+thumbs.forEach(t=>t.onclick=()=>show(Number(t.dataset.idx)));
+let auto=setInterval(()=>document.getElementById('next').click(),6000);
+document.getElementById('carousel').onmouseenter=()=>clearInterval(auto);
+document.getElementById('carousel').onmouseleave=()=>auto=setInterval(()=>document.getElementById('next').click(),6000);
+</script>
+
+</body>
+</html>
